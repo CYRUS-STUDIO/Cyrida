@@ -1,17 +1,17 @@
-From ed561f84413682a7133022516b7bdb951431d00a Mon Sep 17 00:00:00 2001
+From 70f1ef80c7f7b64a9cd5dc9297372cffab5221b9 Mon Sep 17 00:00:00 2001
 From: cyrus <linchaolong.dev@gmail.com>
-Date: Wed, 8 Apr 2026 14:46:58 +0800
-Subject: [PATCH 03/11] .rodata frida string
+Date: Sun, 20 Dec 2026 00:08:14 +0800
+Subject: [PATCH 07/11] .rodata frida string
 
 ---
  src/obfuscate_agent_symbols.py | 11 +++++++++++
  1 file changed, 11 insertions(+)
 
 diff --git a/src/obfuscate_agent_symbols.py b/src/obfuscate_agent_symbols.py
-index 27488407..44a17d4d 100644
+index f4248d01..668f6838 100644
 --- a/src/obfuscate_agent_symbols.py
 +++ b/src/obfuscate_agent_symbols.py
-@@ -31,4 +31,15 @@ if __name__ == "__main__":
+@@ -31,6 +31,17 @@ if __name__ == "__main__":
          if "FRIDA" in symbol.name:
              symbol.name = symbol.name.replace("FRIDA", random_name)
  
@@ -27,6 +27,8 @@ index 27488407..44a17d4d 100644
 +                binary.patch_address(section.file_offset + addr, patch)
 +
      binary.write(input_file)
+ 
+     # thread gum_js_loop
 -- 
 2.34.1
 

@@ -1,0 +1,25 @@
+From 66ca9e6a122d3d810e09ccd4a0e03d144ee3715a Mon Sep 17 00:00:00 2001
+From: cyrus <linchaolong.dev@gmail.com>
+Date: Sun, 20 Dec 2026 16:32:04 +0800
+Subject: [PATCH 09/11] process_name
+
+---
+ src/frida-glue.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/frida-glue.c b/src/frida-glue.c
+index de4d62c9..f73e7b12 100644
+--- a/src/frida-glue.c
++++ b/src/frida-glue.c
+@@ -38,7 +38,7 @@ frida_init_with_runtime (FridaRuntime rt)
+ 
+   if (g_once_init_enter (&frida_initialized))
+   {
+-    g_set_prgname ("frida");
++    g_set_prgname ("ggbond");
+ 
+     if (runtime == FRIDA_RUNTIME_OTHER)
+     {
+-- 
+2.34.1
+

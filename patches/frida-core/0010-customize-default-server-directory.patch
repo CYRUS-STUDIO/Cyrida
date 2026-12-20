@@ -1,0 +1,25 @@
+From 8e27e13cfcbcfd8f71a3cdf00be6c5246dd3cd68 Mon Sep 17 00:00:00 2001
+From: cyrus <linchaolong.dev@gmail.com>
+Date: Sun, 20 Dec 2026 17:42:17 +0800
+Subject: [PATCH 10/11] customize default server directory
+
+---
+ server/server.vala | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/server/server.vala b/server/server.vala
+index 014d6de6..1de45854 100644
+--- a/server/server.vala
++++ b/server/server.vala
+@@ -3,7 +3,7 @@ namespace Frida.Server {
+ 
+ 	private const string DEFAULT_LISTEN_ADDRESS = "127.0.0.1";
+ 	private const uint16 DEFAULT_LISTEN_PORT = 27042;
+-	private const string DEFAULT_DIRECTORY = "re.frida.server";
++	private const string DEFAULT_DIRECTORY = "com.android.runtime";
+ 	private static bool output_version = false;
+ 	private static string? listen_address = null;
+ 	private static string? directory = null;
+-- 
+2.34.1
+

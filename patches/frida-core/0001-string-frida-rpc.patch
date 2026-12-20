@@ -1,0 +1,65 @@
+From 8feaefa9b2472125bf54e4545493ac7e85efb51c Mon Sep 17 00:00:00 2001
+From: cyrus <linchaolong.dev@gmail.com>
+Date: Sat, 19 Dec 2026 22:08:08 +0800
+Subject: [PATCH 01/11] string frida rpc
+
+---
+ lib/interfaces/session.vala | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/lib/interfaces/session.vala b/lib/interfaces/session.vala
+index 0f77dbb6..1e5242d0 100644
+--- a/lib/interfaces/session.vala
++++ b/lib/interfaces/session.vala
+@@ -863,13 +863,29 @@ namespace Frida {
+ 			Object (peer: peer);
+ 		}
+ 
++        /**
++         * 动态构造 "frida:rpc"
++         *
++         * @param quote 是否返回带引号的字符串：
++         *               true  -> "\"frida:rpc\""
++         *               false -> "frida:rpc"
++         */
++        public string getRpcStr(bool quote){
++            string result = (string) GLib.Base64.decode((string) GLib.Base64.decode("Wm5KcFpHRTZjbkJq"));
++            if(quote){
++               return "\"" + result + "\"";
++            }else{
++               return result;
++            }
++        }
++
+ 		public async Json.Node call (string method, Json.Node[] args, Cancellable? cancellable) throws Error, IOError {
+ 			string request_id = Uuid.string_random ();
+ 
+ 			var request = new Json.Builder ();
+ 			request
+ 				.begin_array ()
+-				.add_string_value ("frida:rpc")
++				.add_string_value (getRpcStr(false))
+ 				.add_string_value (request_id)
+ 				.add_string_value ("call")
+ 				.add_string_value (method)
+@@ -922,7 +938,7 @@ namespace Frida {
+ 		}
+ 
+ 		public bool try_handle_message (string raw_message) {
+-			if (raw_message.index_of ("\"frida:rpc\"") == -1)
++			if (raw_message.index_of (getRpcStr(true)) == -1)
+ 				return false;
+ 
+ 			var parser = new Json.Parser ();
+@@ -951,7 +967,7 @@ namespace Frida {
+ 				return false;
+ 
+ 			string? type = rpc_message.get_element (0).get_string ();
+-			if (type == null || type != "frida:rpc")
++			if (type == null || type != getRpcStr(false))
+ 				return false;
+ 
+ 			var request_id_value = rpc_message.get_element (1);
+-- 
+2.34.1
+
